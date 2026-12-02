@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.eziclip/studio",
+  "title": "Eziclip Studio",
+  "description": "Your AI edits video in Eziclip Studio: cut, caption, colour, music, titles, reframe, export.",
+  "version": "1.0.0",
+  "websiteUrl": "https://eziclip.com/ai",
+  "repository": {
+    "url": "https://github.com/Hello-ivan-c/eziclip-skills",
+    "source": "github"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.eziclip.com/mcp" }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "eziclip",
+      "version": "0.3.0",
+      "runtimeHint": "npx",
+      "packageArguments": [{ "type": "positional", "value": "mcp" }],
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

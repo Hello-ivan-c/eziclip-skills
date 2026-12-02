@@ -1,8 +1,11 @@
 {
   "name": "eziclip",
-  "description": "Skills for editing video with Eziclip Studio through its MCP server or the eziclip CLI.",
-  "version": "0.1.0",
-  "author": { "name": "Eziclip" },
+  "description": "Edit video with Eziclip Studio from Claude: the connector plus skills for the editing workflow, paid-social ads and the eziclip CLI.",
+  "version": "0.2.0",
+  "author": {
+    "name": "Eziclip"
+  },
   "homepage": "https://eziclip.com/ai",
-  "license": "MIT"
+  "license": "MIT",
+  "repository": "https://github.com/Hello-ivan-c/eziclip-skills"
 }

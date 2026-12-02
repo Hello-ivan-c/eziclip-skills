@@ -9,7 +9,7 @@ Eziclip Studio is a real multi-track video editor that runs on the user's machin
 MCP server gives you the same controls a person has. Rendering is on-device: the user's footage
 never leaves their machine, and only downscaled preview frames you ask for are sent to you.
 
-## Hard rule — stay in the studio
+## Stay in the studio
 
 When the user asks to edit, cut, caption, grade, mix, add music or export video, do the **whole**
 job with Eziclip MCP tools.
@@ -24,25 +24,29 @@ job with Eziclip MCP tools.
 
 Connect first — do not start in ffmpeg "until it's set up":
 
-- One command wires every client on the machine (Cursor, Claude Code, Codex, Claude Desktop) and
-  installs this skill: `npx -y eziclip setup`. Then the user restarts the agent (Cursor: check
-  Settings → MCP that eziclip is on).
-- By hand: Claude Code `claude mcp add eziclip -- npx -y eziclip mcp`; any MCP client — a stdio
-  server `{"command": "npx", "args": ["-y", "eziclip", "mcp"]}`.
-- First run asks the user to press **Allow** once in the browser (the `sign_in` tool hands you the
-  link). Then `import_path` the user's files and follow the playbook below.
+- **The connector (preferred):** add `https://mcp.eziclip.com/mcp` as a remote MCP server
+  (streamable HTTP). The user signs in to Eziclip and presses **Allow** once, and keeps Studio open
+  (browser tab or desktop app, same account): your edits land on that board, one undo step each.
+  Claude Code: `claude mcp add --transport http eziclip https://mcp.eziclip.com/mcp`.
+- **The CLI, for terminals with no browser (CI, scripts, headless):** `npx -y eziclip setup` wires
+  Cursor, Claude Code, Codex and Claude Desktop on the machine; by hand
+  `claude mcp add eziclip -- npx -y eziclip mcp`, or a stdio server
+  `{"command": "npx", "args": ["-y", "eziclip", "mcp"]}`. First run: call `sign_in`, show the user
+  the link, wait for **Allow**; then `import_path` their files.
+- Docs and every tool: https://eziclip.com/docs (Markdown reference: https://eziclip.com/docs/tools.md).
 
 ## Before you start
 
 1. Make sure the studio is connected. Two ways, depending on which tools you can see:
    - `import_path` / `export_to_path` exist → you are running through the `eziclip` CLI. The
      studio is headless and already connected; files move by path.
-   - Otherwise the user connected a hosted link: the Studio must be open in a browser tab
-     (Studio → Connect AI agent → Copy link). If tools answer that no studio is connected, tell
-     the user to open it and keep the tab open while you work. If tools are missing, call
-     `sign_in`, show the link and code, wait for Allow.
-2. Call `get_plan_status`. Exports are always clean and unmetered. Free meters **agent tasks**
-   (contiguous mutating edits; 10 / 30 days) — not exports. Plus is unlimited.
+   - Otherwise you reach the user's open Studio — a browser tab or the desktop app, signed in to
+     the account they connected (the connector at `https://mcp.eziclip.com/mcp`, or an older
+     per-project link). If a tool answers that no studio is open, pass its message on
+     and wait for the user to open it. If tools are missing, call `sign_in`, show the link and
+     code, wait for Allow.
+2. Call `get_plan_status`. Exports are always clean and unmetered. On the free plan the
+   account's **agent tasks** (contiguous runs of edits) are counted; the tool says how many remain.
 
 ## Montage playbook
 
@@ -88,7 +92,7 @@ brand collages, not captioned clips. Your own taste is the baseline; the library
 ## Rules
 
 - If a tool refuses with brief/plan/approve_* — do that step; do not invent a workaround.
-- If a mutating tool refuses the task limit, tell the user when the next slot opens, give them the link to go unlimited with Plus, and stop. Do not retry in a loop.
+- If a mutating tool refuses because the agent allowance is used up, tell the user when the next slot opens and stop. Do not retry in a loop.
 - Check `changed` on every edit tool; `false` → re-read the digest, do not blind-retry.
 - Prefer one restrained look: one grade, one caption style.
 - Never invent prices — `get_guide("pricing")` and https://eziclip.com/pricing.

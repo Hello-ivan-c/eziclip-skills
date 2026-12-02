@@ -36,16 +36,18 @@ curl -fsSL https://eziclip.com/skills/eziclip-video/SKILL.md -o ~/.claude/skills
 
 The skills teach the workflow; the tools — and the craft library (editing, colour, sound, hook and ad-design knowledge from working professionals, served by `get_guide`) — come from Eziclip's MCP server:
 
-- hosted link: https://eziclip.com/ai/mcp (open Studio → Connect AI agent → Copy link)
-- or the CLI (headless, files by path): `claude mcp add eziclip -- npx -y eziclip mcp` — see
+- **Connector (Claude, ChatGPT, any remote-MCP client):** `https://mcp.eziclip.com/mcp`. Sign in
+  to Eziclip when asked; the edits land in your open Studio (browser or desktop app).
+- **CLI (headless, files by path):** `claude mcp add eziclip -- npx -y eziclip mcp` — see
   https://eziclip.com/ai/cli
 
-`.mcp.json` and `.claude-plugin/plugin.json` make this repo installable as a Claude Code plugin.
+This repo is also a Claude Code plugin (`.claude-plugin/plugin.json`, `.mcp.json` points at the
+connector) and carries `server.json` for the official MCP Registry (`com.eziclip/studio`).
 
 ## Maintaining (monorepo side)
 
 ```bash
-scripts/publish-skills.sh git@github.com:Hello-ivan-c/eziclip-skills.git   # subtree-split + push to main
+scripts/publish-skills.sh            # one snapshot commit of this folder → main of the public repo
 ```
 
 `public/skills/*/SKILL.md` on eziclip.com are copies of `skills/*/SKILL.md` here; a test fails if
