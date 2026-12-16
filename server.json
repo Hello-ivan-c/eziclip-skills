@@ -3,14 +3,26 @@
   "name": "com.eziclip/studio",
   "title": "Eziclip Studio",
   "description": "Your AI edits video in Eziclip Studio: cut, caption, colour, music, titles, reframe, export.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://eziclip.com/ai",
+  "icons": [
+    {
+      "src": "https://eziclip.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/Hello-ivan-c/eziclip-skills",
     "source": "github"
   },
   "remotes": [
-    { "type": "streamable-http", "url": "https://mcp.eziclip.com/mcp" }
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.eziclip.com/mcp"
+    }
   ],
   "packages": [
     {
@@ -18,8 +30,15 @@
       "identifier": "eziclip",
       "version": "0.3.0",
       "runtimeHint": "npx",
-      "packageArguments": [{ "type": "positional", "value": "mcp" }],
-      "transport": { "type": "stdio" }
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
     }
   ]
 }
