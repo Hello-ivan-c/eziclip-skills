@@ -76,8 +76,13 @@ Hard-gated flow (tools refuse if you skip — use `get_edit_flow_status` when st
    paraphrased "viral story". Then captions. After music: if `durationAfter` ≫ picture, trim
    before export.
 8. **Rough checkpoint (only if asked):** `get_edit_preview` → user says go → `approve_rough`.
-9. **Polish** (color / music / punch-ins / titles).
-10. **Finish:** `get_edit_preview` + change list → export (`export_to_path` / `export_video`).
+9. **Polish** (color / music / punch-ins / titles / sound accents). Before the first `animate` or
+   title, read `motion-design-basics` and `on-screen-text-rules` from the craft library: give each
+   keyframe an `ease` (two points make an eased move) and titles an `enter` / `exit` preset.
+10. **Review yourself:** `get_guide("self-review-before-export")`: look at the frames, run the hard
+    gate (first frame, reading time, safe zones, captions, loudness), fix what is broken.
+11. **Finish:** `get_edit_preview` + change list (what you checked, what you chose) → export
+    (`export_to_path` / `export_video`).
 
 ## The craft library — what the studio gives you beyond tools
 
@@ -86,7 +91,9 @@ working film editors, colourists and performance-creative designers, written aga
 tools. It is served through the connected studio with `get_guide`, never copied into this skill.
 Before you build any piece, call `get_guide("index")` and open the genre playbook that matches it
 (`talking-head`, `short-form-vertical`, `product-ad`, `ad-creative`, `travel-cinematic`, …), then the
-techniques it points to. For paid-social ads, also use the `eziclip-ad-creative` skill: ads are layered
+techniques it points to. The finishing guides (motion, type, punch-ins, B-roll, sound per action,
+self-review, and what to change when an edit feels boring or chaotic) are what separates a directed
+edit from an assembled one. For paid-social ads, also use the `eziclip-ad-creative` skill: ads are layered
 brand collages, not captioned clips. Your own taste is the baseline; the library is the bar.
 
 ## Rules
